@@ -71,8 +71,9 @@ data:
             - k8s.deployment.name
 
       transform:        
+        # https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/processor/transformprocessor
         log_statements:
-          #- set(log.body, Concat(["El resultado es: ",log.body], ""))
+          - set(log.body, log.attributes["NAME"])
         
     # send metrics to prometheus
     exporters:
