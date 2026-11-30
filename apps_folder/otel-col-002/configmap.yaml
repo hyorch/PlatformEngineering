@@ -74,7 +74,7 @@ data:
         # https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/processor/transformprocessor
         log_statements:
           - set(log.body, log.attributes["NAME"])
-          - set(log.severity_text, "INFO")
+          - set(log._score, "INFO")
         
     # send metrics to prometheus
     exporters:
