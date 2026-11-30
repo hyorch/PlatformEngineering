@@ -75,7 +75,7 @@ data:
         log_statements:
           - context: log
             statements:
-              - set(log.body, Concat(["El dinero que tiene es: ", "no es mucho.", "")) where log.body != nil
+              - 'set(log.body, Concat(["El dinero que tiene es: ", "no es mucho.", "") ) where log.body != nil'
               - set(log.severity_text, "INFO")
               - set(log.severity_number, 5)
         
