@@ -34,7 +34,7 @@ data:
             logs:
               - body_column: "PASTA"
                 attribute_columns: ["NAME","MOVIMIENTOS","PASTA"]     
-              - severity: info
+                              
         telemetry:
           logs: # mostrar la query que se ejecuta en los logs       
             query: true
@@ -74,6 +74,7 @@ data:
         # https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/processor/transformprocessor
         log_statements:
           - set(log.body, log.attributes["NAME"])
+          - set(log.severity_text, "INFO")
         
     # send metrics to prometheus
     exporters:
