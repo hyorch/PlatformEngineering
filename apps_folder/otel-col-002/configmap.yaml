@@ -34,6 +34,7 @@ data:
             logs:
               - body_column: "PASTA"
                 attribute_columns: ["NAME","MOVIMIENTOS","PASTA"]     
+              - severity: info
         telemetry:
           logs: # mostrar la query que se ejecuta en los logs       
             query: true
@@ -68,6 +69,13 @@ data:
             # Deployment names are derived from ReplicaSet names by default, but
             # k8s.deployment.name must still be listed to enable extraction.
             - k8s.deployment.name
+
+      transform:
+        # https://github.com/open-telemetry/opentelemetry-collector/tree/main/processor/transformprocessor
+        logs_staments:
+          - context: log
+            statements:
+              - set(body, Concat(["El resultado es: ",body],""))
         
     # send metrics to prometheus
     exporters:
@@ -110,7 +118,7 @@ data:
         
         logs:
           receivers: [sql_query/gauge]
-          processors: [k8s_attributes, batch]
+          processors: [k8s_attributes, batch,transform]
           exporters: [debug,opensearch]    
 
     extensions:
