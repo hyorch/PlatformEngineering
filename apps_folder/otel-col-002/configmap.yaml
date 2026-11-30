@@ -75,8 +75,9 @@ data:
         log_statements:
           - context: log
             statements:
-              - set(log.body, log.attributes["NAME"])
-              - set(log._score, "INFO")
+              - set(log.body, Concat(["El dinero que tiene es: ", String(log.attributes["NAME"])) 
+              - set(log.severity_text, "INFO")
+              - set(log.severity_number, 5)
         
     # send metrics to prometheus
     exporters:
