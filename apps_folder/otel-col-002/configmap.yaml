@@ -33,7 +33,7 @@ data:
                 description: "Total movimientos de dinero"
             logs:
               - body_column: "PASTA"
-                attribute_columns: ["NAME"]     
+                attribute_columns: ["NAME","MOVIMIENTOS","PASTA"]     
         telemetry:
           logs: # mostrar la query que se ejecuta en los logs       
             query: true
@@ -56,6 +56,18 @@ data:
               enabled: true
         #     container.image.name:
         #       enabled: true
+      k8s_attributes:
+        filter:
+          node_from_env_var: KUBE_NODE_NAME
+        extract:
+          # Only extract essential fields
+          metadata:
+            - k8s.namespace.name
+            - k8s.pod.name
+            - k8s.pod.uid
+            # Deployment names are derived from ReplicaSet names by default, but
+            # k8s.deployment.name must still be listed to enable extraction.
+            - k8s.deployment.name
         
     # send metrics to prometheus
     exporters:
@@ -98,7 +110,7 @@ data:
         
         logs:
           receivers: [sql_query/gauge]
-          processors: [resource_detection, batch]
+          processors: [k8s_attributes, batch]
           exporters: [debug,opensearch]    
 
     extensions:

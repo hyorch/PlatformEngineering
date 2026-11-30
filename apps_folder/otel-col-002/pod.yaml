@@ -13,6 +13,10 @@ spec:
       env:
         - name: OTEL_RESOURCE_ATTRIBUTES
           value: service.name=otel-col-contrib
+        - name: KUBE_NODE_NAME
+          valueFrom:
+            fieldRef:
+              fieldPath: spec.nodeName
 
       #mount configmap al config file
       volumeMounts:
