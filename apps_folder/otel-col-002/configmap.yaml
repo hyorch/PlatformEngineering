@@ -71,7 +71,7 @@ data:
             - k8s.deployment.name
 
       transform:        
-        logs_statements:
+        log_statements:
           - set(log.body, Concat(["El resultado es: ",log.body], ""))
         
     # send metrics to prometheus
