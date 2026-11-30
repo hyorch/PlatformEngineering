@@ -75,7 +75,7 @@ data:
         log_statements:
           - context: log
             statements:
-              #- set(log.body, Concat(["El dinero que tiene es: ", String(log.body)], "")) where log.body != nil
+              - set(log.body, Concat(["El dinero que tiene es: ", "no es mucho.", "")) where log.body != nil
               - set(log.severity_text, "INFO")
               - set(log.severity_number, 5)
         
@@ -120,7 +120,7 @@ data:
         
         logs:
           receivers: [sql_query/gauge]
-          processors: [k8s_attributes, batch,transform]
+          processors: [batch,transform]
           exporters: [debug,opensearch]    
 
     extensions:
