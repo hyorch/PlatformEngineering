@@ -72,7 +72,7 @@ data:
 
       transform:        
         log_statements:
-          - set(log.body, Concat(["El resultado es: ",log.body], ""))
+          #- set(log.body, Concat(["El resultado es: ",log.body], ""))
         
     # send metrics to prometheus
     exporters:
