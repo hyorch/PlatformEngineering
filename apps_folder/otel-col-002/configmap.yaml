@@ -70,12 +70,11 @@ data:
             # k8s.deployment.name must still be listed to enable extraction.
             - k8s.deployment.name
 
-      transform:
-        # https://github.com/open-telemetry/opentelemetry-collector/tree/main/processor/transformprocessor
-        logs_staments:
+      transform:        
+        logs_statements:
           - context: log
             statements:
-              - set(body, Concat(["El resultado es: ",body],""))
+              - set(body, Concat(["El resultado es: ",body], ""))
         
     # send metrics to prometheus
     exporters:
